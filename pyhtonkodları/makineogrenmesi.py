@@ -6,14 +6,12 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (accuracy_score, precision_score, recall_score, 
                              f1_score, confusion_matrix, roc_auc_score, RocCurveDisplay)
 
-# 1. Veriyi Yükle
+
 df = pd.read_csv('Heart_Dataset_Cleaned.csv')
 
-# 2. Veri Ön İşleme (Kategorikleri Sayısal Hale Getirme)
-# Hedef değişkeni dönüştür
+
 df['Heart patient'] = df['Heart patient'].map({'Yes': 1, 'No': 0})
 
-# Diğer kategorik değişkenleri One-Hot Encoding ile dönüştür
 cat_cols = df.select_dtypes(include=['object', 'str']).columns
 df_encoded = pd.get_dummies(df, columns=cat_cols, drop_first=True)
 
