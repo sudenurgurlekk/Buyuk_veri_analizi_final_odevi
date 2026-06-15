@@ -1,10 +1,9 @@
 import pandas as pd
 
-# Veri setini yükle
 df = pd.read_csv('Heart_Dataset_Cleaned.csv')
 
 print("--- 1. SAYISAL DEĞİŞKENLER İSTATİSTİKLERİ ---\n")
-# describe metodu ortalama, std, min, max ve çeyreklik(medyan dahil) değerleri verir
+
 sayisal_istatistikler = df.describe().T[['mean', '50%', 'std', 'min', 'max']]
 sayisal_istatistikler.rename(columns={'50%': 'medyan', 'mean':'ortalama'}, inplace=True)
 print(sayisal_istatistikler)
@@ -12,10 +11,9 @@ print("\n" + "="*50 + "\n")
 
 
 print("--- 2. KATEGORİK DEĞİŞKENLERİN FREKANS VE YÜZDE TABLOLARI ---\n")
-# Tüm kategorik değişkenleri bul
+
 kategorik_degiskenler = df.select_dtypes(include=['object', 'str']).columns
-# İsterseniz tüm değişkenleri görmek için bu döngüyü kullanabilirsiniz.
-# Şimdilik çok uzun olmaması için sadece ilk 3 tanesini yazdırıyoruz. (eps, Gender, Age vb.)
+
 for col in kategorik_degiskenler[:3]: 
     print(f"Değişken: {col}")
     frekans = df[col].value_counts()
@@ -47,7 +45,7 @@ print("\n" + "="*50 + "\n")
 
 
 print("--- 7. EN YAYGIN YAŞ GRUBU ---\n")
-# mode() fonksiyonu en çok tekrar eden değeri(leri) verir. [0] ile ilkini alıyoruz.
+
 en_yaygin_yas = df['Age'].mode()[0]
 print(f"En yaygın yaş grubu: {en_yaygin_yas}")
 print("\n" + "="*50 + "\n")
